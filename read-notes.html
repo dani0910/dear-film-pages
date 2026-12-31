@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Dear Film · 받은 편지</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: clamp(24px, 7vw, 80px) 20px;
+        background: #27060b;
+        color: #fff1d7;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 620px;
+        margin: auto;
+      }
+      h1 {
+        font:
+          italic 44px/1.1 Georgia,
+          serif;
+        margin: 0 0 24px;
+      }
+      label {
+        display: block;
+        background: #fff1d7;
+        color: #681728;
+        font-weight: 700;
+        text-align: center;
+        padding: 14px;
+        cursor: pointer;
+      }
+      label:focus-within {
+        outline: 3px solid #efb054;
+        outline-offset: 4px;
+      }
+      input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 26% minmax(0, 1fr);
+        align-items: center;
+        gap: 6%;
+        padding: 24px;
+        background: #fff5e3;
+        color: #381621;
+        margin-top: 20px;
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+      article p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+      }
+      small {
+        color: #e6c3b0;
+        display: block;
+        margin: 12px 0 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Dear Film</h1>
+      <p>
+        Supabase의 <b>prints</b>에서 내려받은 PNG 원본을 선택하면 사진과 편지를
+        함께 볼 수 있어요.
+      </p>
+      <label
+        >받은 사진 열기<input type="file" multiple accept="image/png"
+      /></label>
+      <small
+        >이 기기에서만 열어요. 편지는 받은 PNG 파일에 포함돼 있으니 공유할 때
+        주의해 주세요.</small
+      >
+      <section aria-live="polite"></section>
+    </main>
+    <script src="./read-notes.js"></script>
+  </body>
+</html>
